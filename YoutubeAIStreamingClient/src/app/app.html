@@ -1,0 +1,160 @@
+<div class="stream-app">
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ── Header ── -->
+  <header class="stream-header">
+    <div class="logo">AI<span>CAST</span></div>
+
+    @if (isStreaming()) {
+      <div class="status-badge live">
+        <span class="status-dot"></span>ON AIR
+      </div>
+    }
+    @if (isEnded() && !isStreaming()) {
+      <div class="status-badge ended">OFFLINE</div>
+    }
+
+    <div class="header-rule"></div>
+    <div class="header-meta">2 AI PODCAST HOSTS · FULLY AUTOMATED</div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main class="stream-main">
+
+    <!-- Left: host portraits -->
+    <aside class="character-panel">
+      <div class="panel-eyebrow">HOSTS</div>
+
+      <div class="hosts-stage">
+        <!-- Jim -->
+        <div class="host-slot" [class.speaking]="currentSpeaker() === 'Jim'" style="--char-color: #00d4ff">
+          <div class="char-portrait portrait-jim">
+            <div class="char-face">
+              <div class="char-hair"></div>
+              <div class="char-eyes-row">
+                <div class="char-eye"></div>
+                <div class="char-eye"></div>
+              </div>
+              <div class="char-mouth"></div>
+            </div>
+            <div class="char-body-stub"></div>
+          </div>
+          <div class="host-name" style="color: #00d4ff">JIM</div>
+          <div class="host-role">Tech &amp; Culture</div>
+          @if (currentSpeaker() === 'Jim') {
+            <div class="waveform" aria-label="Speaking">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          }
+        </div>
+
+        <!-- Sam -->
+        <div class="host-slot" [class.speaking]="currentSpeaker() === 'Sam'" style="--char-color: #b44fff">
+          <div class="char-portrait portrait-sam">
+            <div class="char-face">
+              <div class="char-hair"></div>
+              <div class="char-eyes-row">
+                <div class="char-eye"></div>
+                <div class="char-eye"></div>
+              </div>
+              <div class="char-mouth"></div>
+            </div>
+            <div class="char-body-stub"></div>
+          </div>
+          <div class="host-name" style="color: #b44fff">SAM</div>
+          <div class="host-role">Sharp Perspective</div>
+          @if (currentSpeaker() === 'Sam') {
+            <div class="waveform" aria-label="Speaking">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Now Speaking -->
+      @if (currentSpeaker()) {
+        <div class="now-speaking" [style.--char-color]="getCharacter(currentSpeaker()!).color">
+          <div class="ns-eyebrow">NOW SPEAKING</div>
+          <div class="ns-name" [style.color]="getCharacter(currentSpeaker()!).color">
+            {{ currentSpeaker() }}
+          </div>
+        </div>
+      }
+    </aside>
+
+    <!-- Right: chat feed -->
+    <section class="chat-panel">
+      @if (messages().length === 0) {
+        <div class="chat-placeholder">
+          <div class="placeholder-card">
+            @if (isEnded()) {
+              <div class="placeholder-icon">🎙️</div>
+              <div class="placeholder-title">EPISODE ENDED</div>
+              <div class="placeholder-sub">Thanks for listening</div>
+            } @else {
+              <div class="placeholder-icon">🎙️</div>
+              <div class="placeholder-title">READY TO RECORD</div>
+              <div class="placeholder-sub">Enter a topic below and hit Go Live</div>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="messages-feed" #messagesFeed>
+        @for (msg of messages(); track $index) {
+          <div
+            class="message"
+            [class.is-speaking]="currentSpeaker() === msg.user"
+            [style.--char-color]="getCharacter(msg.user).color"
+          >
+            <div class="msg-initial" [style.color]="getCharacter(msg.user).color">
+              {{ msg.user[0] }}
+            </div>
+            <div class="msg-body">
+              <div class="msg-header">
+                <span class="msg-username" [style.color]="getCharacter(msg.user).color">
+                  {{ msg.user.toUpperCase() }}
+                </span>
+                <span class="msg-role-tag">{{ getCharacter(msg.user).role }}</span>
+              </div>
+              <p class="msg-text">{{ msg.message }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Control bar ── -->
+  <div class="control-bar">
+    <label class="input-shell" [class.disabled]="isStreaming()">
+      <span class="input-label">TOPIC_</span>
+      <input
+        class="topic-input"
+        type="text"
+        placeholder="what are Jim and Sam talking about today?"
+        [value]="topic()"
+        (input)="topic.set($any($event.target).value)"
+        (keyup.enter)="goLive()"
+        [disabled]="isStreaming()"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </label>
+
+    <button
+      class="go-live-btn"
+      (click)="isStreaming() ? stopStreaming() : goLive()"
+      [disabled]="!isStreaming() && !canGoLive()"
+      [class.streaming]="isStreaming()"
+      type="button"
+    >
+      @if (isStreaming()) {
+        <span class="btn-dot"></span>STOP
+      } @else {
+        <span class="btn-arrow">▶</span>GO LIVE
+      }
+    </button>
+  </div>
+</div>
