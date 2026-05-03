@@ -25,20 +25,14 @@
     <aside class="character-panel">
       <div class="panel-eyebrow">HOSTS</div>
 
-      <div class="hosts-stage">
-        <!-- Jim -->
-        <div class="host-slot" [class.speaking]="currentSpeaker() === 'Jim'" style="--char-color: #00d4ff">
-          <div class="char-portrait portrait-jim">
-            <div class="char-face">
-              <div class="char-hair"></div>
-              <div class="char-eyes-row">
-                <div class="char-eye"></div>
-                <div class="char-eye"></div>
-              </div>
-              <div class="char-mouth"></div>
-            </div>
-            <div class="char-body-stub"></div>
-          </div>
+      <!-- 3D character stage -->
+      <div class="hosts-stage-3d">
+        <app-character-stage [speaker]="currentSpeaker()"></app-character-stage>
+      </div>
+
+      <!-- Name / role labels -->
+      <div class="hosts-labels">
+        <div class="host-label" [class.speaking]="currentSpeaker() === 'Jim'" style="--char-color: #00d4ff">
           <div class="host-name" style="color: #00d4ff">JIM</div>
           <div class="host-role">Tech &amp; Culture</div>
           @if (currentSpeaker() === 'Jim') {
@@ -47,20 +41,7 @@
             </div>
           }
         </div>
-
-        <!-- Sam -->
-        <div class="host-slot" [class.speaking]="currentSpeaker() === 'Sam'" style="--char-color: #b44fff">
-          <div class="char-portrait portrait-sam">
-            <div class="char-face">
-              <div class="char-hair"></div>
-              <div class="char-eyes-row">
-                <div class="char-eye"></div>
-                <div class="char-eye"></div>
-              </div>
-              <div class="char-mouth"></div>
-            </div>
-            <div class="char-body-stub"></div>
-          </div>
+        <div class="host-label" [class.speaking]="currentSpeaker() === 'Sam'" style="--char-color: #b44fff">
           <div class="host-name" style="color: #b44fff">SAM</div>
           <div class="host-role">Sharp Perspective</div>
           @if (currentSpeaker() === 'Sam') {

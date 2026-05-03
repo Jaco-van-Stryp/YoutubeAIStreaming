@@ -133,19 +133,28 @@ $font-disp: 'Bebas Neue', 'Impact', cursive;
   font-weight: 700;
 }
 
-// ── Hosts stage (side-by-side) ────────────────────────────────────────────────
-.hosts-stage {
+// ── 3D stage + host labels ────────────────────────────────────────────────────
+.hosts-stage-3d {
+  width: 100%;
+  height: 200px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hosts-labels {
   display: flex;
   gap: 0.5rem;
 }
 
-.host-slot {
+.host-label {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.75rem 0.4rem 0.6rem;
+  gap: 0.2rem;
+  padding: 0.5rem 0.3rem 0.45rem;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.018);
@@ -177,179 +186,6 @@ $font-disp: 'Bebas Neue', 'Impact', cursive;
   text-align: center;
 }
 
-// ── CSS Character Portraits ───────────────────────────────────────────────────
-.char-portrait {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-}
-
-.char-face {
-  position: relative;
-  width: 54px;
-  height: 58px;
-  border-radius: 50% 50% 44% 44%;
-  flex-shrink: 0;
-}
-
-.char-hair {
-  position: absolute;
-  left: 0;
-  right: 0;
-  border-radius: 50% 50% 10% 10%;
-  z-index: 1;
-}
-
-.char-eyes-row {
-  position: absolute;
-  top: 22px;
-  left: 7px;
-  right: 7px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 2;
-}
-
-.char-eye {
-  background: #18101e;
-}
-
-.char-mouth {
-  position: absolute;
-  bottom: 11px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 18px;
-  height: 4px;
-  border-radius: 0 0 8px 8px;
-  z-index: 2;
-}
-
-.char-body-stub {
-  width: 46px;
-  height: 18px;
-  border-radius: 8px 8px 0 0;
-  flex-shrink: 0;
-}
-
-// ── Jim (male, glasses, dark hair) ───────────────────────────────────────────
-.portrait-jim {
-  .char-face { background: #f0c090; }
-
-  .char-hair {
-    background: #221206;
-    top: -9px;
-    height: 25px;
-
-    // Sideburns
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -8px;
-      width: 7px;
-      height: 14px;
-      background: inherit;
-      border-radius: 0 0 4px 4px;
-    }
-    &::before { left: 2px; }
-    &::after  { right: 2px; }
-  }
-
-  .char-eye {
-    width: 9px;
-    height: 7px;
-    border-radius: 2px; // rectangular — glasses look
-    box-shadow: 0 0 0 1.5px rgba(140, 155, 175, 0.9);
-  }
-
-  // Glasses bridge
-  .char-eyes-row::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 8px;
-    height: 1.5px;
-    background: rgba(140, 155, 175, 0.7);
-    transform: translate(-50%, -50%);
-  }
-
-  .char-mouth { background: #b84e40; }
-
-  .char-body-stub { background: #1a3268; }
-}
-
-// ── Sam (female, long hair, lashes) ──────────────────────────────────────────
-.portrait-sam {
-  .char-face { background: #f5c8a0; }
-
-  .char-hair {
-    background: #520870;
-    top: -12px;
-    left: -5px;
-    right: -5px;
-    height: 30px;
-    border-radius: 50% 50% 15% 15%;
-
-    // Long side strands
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -22px;
-      width: 10px;
-      height: 28px;
-      background: inherit;
-      border-radius: 0 0 50% 50%;
-    }
-    &::before { left: 1px; }
-    &::after  { right: 1px; }
-  }
-
-  .char-eye {
-    width: 9px;
-    height: 6px;
-    border-radius: 50% 50% 40% 40%;
-
-    // Upper lash bar
-    &::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: #18101e;
-      border-radius: 2px 2px 0 0;
-    }
-  }
-
-  .char-mouth {
-    background: #d06080;
-    width: 16px;
-    border-radius: 0 0 10px 10px;
-  }
-
-  .char-body-stub { background: #380858; }
-}
-
-// ── Talking mouth animation ───────────────────────────────────────────────────
-@keyframes mouth-talk {
-  0%, 100% { height: 4px;  border-radius: 0 0 8px 8px; }
-  30%       { height: 12px; border-radius: 40% 40% 50% 50%; }
-  65%       { height: 5px;  border-radius: 0 0 6px 6px; }
-}
-
-.host-slot.speaking .char-mouth {
-  animation: mouth-talk 0.42s ease-in-out infinite;
-}
-
-.host-slot.speaking .char-face {
-  filter: drop-shadow(0 0 6px var(--char-color, #fff));
-}
 
 // Audio waveform bars
 .waveform {

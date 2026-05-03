@@ -1,5 +1,6 @@
 import { Component, signal, computed, effect, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { environment } from '../environments/environment';
+import { CharacterStageComponent } from './character-stage.component';
 
 interface StreamMessage {
   user: string;
@@ -15,7 +16,7 @@ interface CharacterConfig {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [],
+  imports: [CharacterStageComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
